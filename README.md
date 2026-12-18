@@ -16,8 +16,6 @@
 
 </div>
 
----
-
 ## Visão Geral
 
 O **Playwright QA Architect** estrutura planos e suítes de teste automatizados para aplicações web (UI) e APIs REST/OpenAPI, priorizando localizadores resilientes, cobertura de cenários negativos e bloqueio de regressões sem depender de APIs pagas externas.
@@ -49,8 +47,6 @@ O **Playwright QA Architect** estrutura planos e suítes de teste automatizados 
 ## Observação de Escopo
 
 Este repositório registra especificamente a skill **Playwright QA Architect**. O hub/catálogo geral (`agensi-skills-hub`) permanece em repositório separado.
-
----
 
 ## Contatos e Perfis
 
