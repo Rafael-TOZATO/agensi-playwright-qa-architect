@@ -1,7 +1,7 @@
 ---
 name: playwright-qa-architect
 description: Agensi AI Agent Skill for resilient Playwright TypeScript E2E & OpenAPI test matrices, smart locators, security guards, and blocking quality gates.
-version: 1.0.0
+version: 1.1.0
 author: Rafael Ornelas Tozato (@Rafael-TOZATO)
 ---
 
