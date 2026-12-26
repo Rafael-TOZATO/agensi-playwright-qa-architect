@@ -1,8 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Sample QA API",
-    "version": "1.0.0"
+    "title": "Sample QA API — illustrative contract",
+    "version": "1.0.0",
+    "description": "Example only. Replace with the buyer application's approved OpenAPI document."
   },
   "paths": {
     "/api/health": {
@@ -10,7 +11,31 @@
         "summary": "Healthcheck",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "Healthy service",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status",
+                    "timestamp"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ]
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
           }
         }
       }
@@ -18,14 +43,30 @@
     "/api/items": {
       "get": {
         "summary": "Protected items list",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
-            "description": "List of items"
+            "description": "Authorized list of items"
           },
           "401": {
-            "description": "Unauthorized"
+            "description": "Unauthenticated"
+          },
+          "403": {
+            "description": "Forbidden"
           }
         }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
       }
     }
   }
