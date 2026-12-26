@@ -7,59 +7,69 @@
 [![Playwright](https://img.shields.io/badge/Playwright-TypeScript-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-Local--First-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.0.3-6BA539?style=for-the-badge&logo=openapiinitiative&logoColor=white)](https://swagger.io/specification/)
-[![Agensi Skill](https://img.shields.io/badge/Agensi-v1.0.0-7C3AED?style=for-the-badge)](https://www.agensi.io/skills/playwright-qa-architect-automa-o-e2e-e-openapi)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-3.x-6BA539?style=for-the-badge&logo=openapiinitiative&logoColor=white)](https://swagger.io/specification/)
+[![Agensi Skill](https://img.shields.io/badge/Agensi-v1.1.0-7C3AED?style=for-the-badge)](https://www.agensi.io/skills/playwright-qa-architect-automa-o-e2e-e-openapi)
 [![Quality Gates](https://img.shields.io/badge/Quality%20Gates-Blocking-DC2626?style=for-the-badge)](#quality-gates-bloqueantes)
 [![Security](https://img.shields.io/badge/Security-Secret%20Guards-0EA5E9?style=for-the-badge)](#guardrails-de-segurança)
 
-**Skill para agentes de IA focada em matrizes de teste, automação resiliente em Playwright (TypeScript), validação de contratos OpenAPI e quality gates bloqueantes.**
+**Skill para agentes de IA focada em matrizes de teste, automação resiliente em Playwright TypeScript, validação de contratos OpenAPI e quality gates bloqueantes.**
 
 </div>
 
-## Visão Geral
+## Visão geral
 
-O **Playwright QA Architect** estrutura planos e suítes de teste automatizados para aplicações web (UI) e APIs REST/OpenAPI, priorizando localizadores resilientes, cobertura de cenários negativos e bloqueio de regressões sem depender de APIs pagas externas.
+O Playwright QA Architect orienta a análise do projeto existente, a criação de matrizes de teste rastreáveis, a implementação de testes UI/API, a validação de contratos OpenAPI e a execução de gates de qualidade. Os exemplos são modelos adaptáveis, não testes prontos para qualquer aplicação.
 
-## Estrutura do Repositório
+## Estrutura do repositório
 
 | Caminho | Finalidade |
-| :--- | :--- |
-| `SKILL.md` | Diretrizes do agente, regras de segurança e critérios de bloqueio |
-| `Templates/test-matrix.md` | Matriz de cobertura (caminho feliz, 4xx, 401/403 e contratos OpenAPI) |
-| `Templates/api.spec.ts` | Validação de endpoints e bloqueio de rotas não autorizadas |
-| `Templates/ui-flow.spec.ts` | Fluxos E2E com `getByRole`, `getByLabel` e validação de alertas |
-| `examples/sample-openapi.json` | Especificação OpenAPI 3.0.3 de exemplo para checagem de contrato |
-| `.gitignore` | Exclusão de artefatos de build, relatórios, cache e segredos locais |
-| `banner-skill-github.gif` | Banner animado de abertura do repositório |
+|---|---|
+| `SKILL.md` | Instruções do agente, fluxo de trabalho e regras de segurança |
+| `templates/test-matrix.md` | Matriz inicial de cobertura e rastreabilidade |
+| `templates/api.spec.ts` | Exemplo de verificação de API e contrato |
+| `templates/ui-flow.spec.ts` | Exemplo E2E com localizadores semânticos |
+| `templates/examples/sample-openapi.json` | Contrato OpenAPI ilustrativo |
+| `scripts/validate-skill-package.py` | Validação estrutural do pacote |
+| `scripts/package-agensi-skill.py` | Geração do ZIP para a Agensi |
+| `banner-skill-github.gif` | Banner animado preservado no repositório |
 
-## Guardrails de Segurança
+## Uso
 
-- Proibição de senhas, tokens, chaves de API ou segredos reais em specs e relatórios.
-- Uso obrigatório de variáveis de ambiente (`process.env`).
-- Isolamento de operações destrutivas (sem `DELETE` em produção ou cobranças reais).
+1. Instale Playwright no projeto comprador conforme a stack existente.
+2. Adapte URLs, rotas, schemas, autenticação, fixtures e seletores aos contratos reais.
+3. Execute a matriz e os testes no ambiente de teste, nunca em produção com ações destrutivas.
+4. Registre resultados PASS, FAIL e NOT RUN com evidências.
 
-## Quality Gates Bloqueantes
+Comando típico, após configurar o projeto:
 
-- Falha explícita em divergência de schema ou status frente ao contrato OpenAPI.
-- Falha explícita se rota protegida responder fora de `401/403` sem autenticação.
-- Execução local reprodutível via `npx playwright test`.
+```bash
+npx playwright test
+```
 
-## Observação de Escopo
+## Guardrails de segurança
 
-Este repositório registra especificamente a skill **Playwright QA Architect**. O hub/catálogo geral (`agensi-skills-hub`) permanece em repositório separado.
+- Não inserir senhas, tokens, chaves ou dados pessoais reais em código e relatórios.
+- Utilizar variáveis de ambiente e fixtures sintéticas.
+- Isolar operações destrutivas, cobranças e exclusões em mocks ou ambientes de teste.
+- Não expor headers de autorização nos logs.
 
-## Contatos e Perfis
+## Quality gates bloqueantes
+
+- Validar schema, tipos, campos obrigatórios e respostas conforme OpenAPI real.
+- Verificar autorização sem credenciais e com credenciais de teste quando aplicável.
+- Falhar quando elementos obrigatórios da UI não forem encontrados.
+- Rastrear cada teste até a matriz de cobertura.
+
+## Escopo
+
+Esta publicação distribui uma skill e modelos reutilizáveis; não inclui aplicação hospedada, credenciais, APIs pagas ou ambiente de teste do comprador. A aprovação final depende da adaptação aos sistemas de destino e da revisão da Agensi.
+
+## Contatos e perfis
 
 <div align="center">
 
-[![Agensi Skill](https://img.shields.io/badge/Agensi-Publica%C3%A7%C3%A3o%20da%20Skill-7C3AED?style=for-the-badge)](https://www.agensi.io/skills/playwright-qa-architect-automa-o-e2e-e-openapi)
+[![Agensi Skill](https://img.shields.io/badge/Agensi-Publicação%20da%20Skill-7C3AED?style=for-the-badge)](https://www.agensi.io/skills/playwright-qa-architect-automa-o-e2e-e-openapi)
 [![Agensi Creator](https://img.shields.io/badge/Agensi-Criador-5B21B6?style=for-the-badge)](https://www.agensi.io/creators/rafael-ornelas-tozato)
 [![GitHub](https://img.shields.io/badge/GitHub-Rafael--TOZATO-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rafael-TOZATO)
-[![Tozato AI Core](https://img.shields.io/badge/Tozato%20AI%20Core-Hub-111827?style=for-the-badge)](https://tozato-ai-core.vercel.app/)
-[![H-Folio](https://img.shields.io/badge/H--Folio-Portf%C3%B3lio-0F172A?style=for-the-badge)](https://h-folio-l0.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Rafael%20Tozato-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rafaeltozato81)
-[![Medium](https://img.shields.io/badge/Medium-Artigos-12100E?style=for-the-badge&logo=medium&logoColor=white)](https://medium.com/@ornelas.tozato)
-[![DEV.to](https://img.shields.io/badge/DEV.to-Comunidade-0A0A0A?style=for-the-badge&logo=devdotto&logoColor=white)](https://dev.to/rafaeltozato)
-[![E-mail](https://img.shields.io/badge/E--mail-Contato-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ornelas.tozato@gmail.com)
 
 </div>
