@@ -16,6 +16,32 @@
 
 </div>
 
+## Início rápido
+
+O Playwright QA Architect é uma skill reutilizável com instruções e templates; não é uma aplicação independente nem um executável. Use a skill no agente de IA e execute os testes no projeto-alvo, após adaptar os exemplos aos contratos, rotas e seletores reais.
+
+**Pré-requisitos:** Node.js e npm instalados. Para criar um projeto Playwright novo, execute no diretório do projeto:
+
+```bash
+npm init playwright@latest
+npx playwright test
+npx playwright show-report
+```
+
+1. No assistente de instalação, selecione **TypeScript** e instale os navegadores quando solicitado.
+2. Adapte os testes gerados e os modelos deste pacote ao sistema real; configure URLs e credenciais de teste por variáveis de ambiente.
+3. Execute os testes. O comando `npx playwright test` apresenta o resultado no terminal; `npx playwright show-report` abre o relatório HTML gerado.
+
+**Projeto Playwright existente:** instale a dependência e os navegadores, se ainda não estiverem configurados:
+
+```bash
+npm install --save-dev @playwright/test
+npx playwright install
+npx playwright test
+```
+
+Os arquivos em `templates/` são exemplos de referência e exigem adaptação. Os testes de UI e API podem permanecer ignorados ou falhar até que as variáveis, endpoints, schemas, autenticação e expectativas do projeto-alvo sejam configurados. Não interprete cenários ignorados como aprovados.
+
 ## Visão geral
 
 O Playwright QA Architect orienta a análise do projeto existente, a criação de matrizes de teste rastreáveis, a implementação de testes UI/API, a validação de contratos OpenAPI e a execução de gates de qualidade. Os exemplos são modelos adaptáveis, não testes prontos para qualquer aplicação.
