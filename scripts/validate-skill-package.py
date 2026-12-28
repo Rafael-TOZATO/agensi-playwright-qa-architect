@@ -29,6 +29,15 @@ def main() -> int:
         print("FAIL: SKILL.md version must be 1.1.0")
         return 1
 
+    quick_start = skill.split("## Início rápido", 1)
+    if len(quick_start) != 2:
+        print("FAIL: SKILL.md is missing the top-level quick-start guide")
+        return 1
+    for command in ("npm init playwright@latest", "npm install --save-dev @playwright/test", "npx playwright install", "npx playwright test", "npx playwright show-report"):
+        if command not in quick_start[1]:
+            print(f"FAIL: quick-start guide is missing command: {command}")
+            return 1
+
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for path in ("templates/api.spec.ts", "templates/ui-flow.spec.ts", "templates/test-matrix.md"):
         if path not in readme:
