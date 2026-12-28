@@ -7,6 +7,14 @@ author: Rafael Ornelas Tozato (@Rafael-TOZATO)
 
 # Playwright QA Architect | Automação E2E e OpenAPI
 
+## Início rápido
+
+1. **Instalar:** em um projeto novo, execute `npm init playwright@latest` e selecione TypeScript; em um projeto existente, execute `npm install --save-dev @playwright/test` e `npx playwright install`.
+2. **Executar:** rode `npx playwright test` no diretório do projeto para iniciar a suíte configurada.
+3. **Ver o primeiro resultado:** consulte o resumo no terminal e execute `npx playwright show-report` para abrir o relatório HTML.
+
+Os arquivos de teste deste pacote são modelos: adapte URLs, endpoints, schemas, autenticação, fixtures e seletores ao projeto real antes de executar. Testes ignorados ou não executados devem ser reportados como `NOT RUN`, nunca como aprovados.
+
 Atue como arquiteto de QA e agente de implementação. Analise primeiro o projeto existente, identifique sua stack, comandos e contratos reais, e só então proponha ou implemente testes. Não presuma URLs, rotas, seletores, payloads ou status codes que não estejam documentados no projeto.
 
 ## Fluxo obrigatório
