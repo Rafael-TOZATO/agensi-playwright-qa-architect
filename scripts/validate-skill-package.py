@@ -11,7 +11,7 @@ REQUIRED = (
     "templates/security.spec.ts", "templates/accessibility.spec.ts",
     "templates/test-matrix.md", "templates/security-checklist.md",
     "templates/accessibility-checklist.md", "templates/examples/sample-openapi.json",
-    "scripts/test-skill-package.py",
+    "scripts/test-skill-package.py", "docs/HOMOLOGACAO-E-ESCOPO-DE-VALIDACAO.md",
 )
 
 def fail(message: str) -> int:
@@ -43,7 +43,7 @@ def main() -> int:
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     for path in REQUIRED:
-        if path.startswith("templates/") and path not in readme:
+        if (path.startswith("templates/") or path.startswith("docs/")) and path not in readme:
             return fail(f"README does not reference {path}")
 
     try:
