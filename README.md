@@ -101,6 +101,10 @@ npx playwright test
 - Separar PASS, FAIL e NOT RUN com evidências.
 - Validar estrutura, higiene de segredos e integridade do pacote distribuído.
 
+## Homologação técnica e certificações
+
+O escopo, os critérios e as evidências exigidas para homologação do pacote estão documentados em [Registro de homologação técnica](docs/HOMOLOGACAO-E-ESCOPO-DE-VALIDACAO.md). A aprovação da CI comprova somente os controles automatizados do pacote na versão e no commit avaliados. Não equivale a certificação independente, ISO, certificação oficial Playwright, pentest ou conformidade WCAG. A validação de aplicações-alvo exige execução específica e evidências próprias.
+
 ## Escopo e limitações
 
 Esta publicação distribui uma skill e modelos reutilizáveis; não inclui aplicação hospedada, credenciais, APIs pagas ou ambiente de teste do comprador. Os templates precisam ser adaptados ao sistema-alvo. A análise automatizada de acessibilidade não substitui avaliação manual e o checklist de segurança não equivale a pentest ou certificação. A aprovação final depende da execução em ambiente autorizado e da revisão da Agensi.
