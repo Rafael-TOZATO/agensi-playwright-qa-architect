@@ -35,7 +35,7 @@ def verify_no_secrets_or_env_files_in_package() -> None:
     assert not forbidden, f"Potential environment/secret files found: {forbidden}"
     patterns = ("BEGIN PRIVATE KEY", "ghp_", "github_pat_", "sk-live-")
     for path in tracked:
-        if path == Path(__file__) or path.suffix.lower() not in {".md", ".py", ".ts", ".json", ".yml", ".yaml"}:
+        if path.resolve() == Path(__file__).resolve() or path.suffix.lower() not in {".md", ".py", ".ts", ".json", ".yml", ".yaml"}:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         for pattern in patterns:
