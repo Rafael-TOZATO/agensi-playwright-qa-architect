@@ -56,6 +56,7 @@ def verify_package_archive() -> None:
             assert "SKILL.md" in names
             assert "templates/security.spec.ts" in names
             assert "templates/accessibility.spec.ts" in names
+            assert "docs/HOMOLOGACAO-E-ESCOPO-DE-VALIDACAO.md" in names
             assert not any(name.startswith("/") or ".." in Path(name).parts for name in names)
 
 
