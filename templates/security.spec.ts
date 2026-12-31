@@ -11,13 +11,10 @@ const protectedPath = process.env.PROTECTED_PATH ?? '/account';
 test.describe('Security regression template', () => {
   test.skip(!appURL, 'NOT RUN: configure APP_BASE_URL and review target security policy.');
 
-  test('protected route does not expose authenticated content anonymously', async ({ page }) => {
-    const response = await page.goto(new URL(protectedPath, appURL!).toString());
-    expect(response, 'Navigation must return an HTTP response').not.toBeNull();
-    expect([401, 403, 3, 200]).toContain(response!.status() === 200 ? 200 : response!.status());
-    if (response!.status() === 200) {
-      await expect(page.getByText(/sign in|log in|entrar|login/i).first()).toBeVisible();
-    }
+  test('protected route denies anonymous access or redirects to sign-in', async ({ request }) => {
+    const url = new URL(protectedPath, appURL!).toString();
+    const response = await request.get(url, { maxRedirects: 0 });
+    expect([301, 302, 303, 307, 308, 401, 403]).toContain(response.status());
   });
 
   test('application does not render obvious secret material', async ({ page }) => {
@@ -31,8 +28,7 @@ test.describe('Security regression template', () => {
   test('security-sensitive response headers follow the configured policy', async ({ request }) => {
     const response = await request.get(appURL!);
     const headers = response.headers();
-    // These are baseline recommendations, not universal mandates. Adapt CSP
-    // and frame policy to the application's documented deployment requirements.
+    // Baseline recommendations; adapt to the application's documented policy.
     expect(headers['x-content-type-options']).toBe('nosniff');
     expect(headers['referrer-policy']).toBeTruthy();
   });
