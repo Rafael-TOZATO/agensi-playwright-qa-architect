@@ -11,7 +11,7 @@ FILES = (
     "SKILL.md", "README.md", "templates/api.spec.ts", "templates/ui-flow.spec.ts",
     "templates/security.spec.ts", "templates/accessibility.spec.ts",
     "templates/test-matrix.md", "templates/security-checklist.md",
-    "templates/accessibility-checklist.md", "templates/examples/sample-openapi.json",
+    "templates/accessibility-checklist.md", "templates/examples/sample-openapi.json", "docs/HOMOLOGACAO-E-ESCOPO-DE-VALIDACAO.md",
 )
 
 def main() -> int:
