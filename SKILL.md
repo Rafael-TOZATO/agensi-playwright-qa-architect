@@ -72,6 +72,10 @@ Prefira `getByRole`, `getByLabel`, `getByPlaceholder` e `getByTestId`. Use CSS a
 - `templates/accessibility-checklist.md`: checklist complementar de acessibilidade manual.
 - `templates/examples/sample-openapi.json`: contrato ilustrativo, não representa automaticamente a API do comprador.
 
+## Homologação, evidências e certificações
+
+Consulte `docs/HOMOLOGACAO-E-ESCOPO-DE-VALIDACAO.md` para os critérios, a rastreabilidade e os limites da homologação técnica do pacote. Somente declare o pacote homologado quando todos os critérios estiverem PASS e a CI do commit avaliado terminar em SUCCESS. Não declare certificação independente, ISO, certificação oficial Playwright, pentest ou conformidade WCAG sem documento emitido por entidade competente. A homologação do pacote não certifica aplicações de terceiros.
+
 ## Limites
 
 A habilidade fornece orientação e arquivos-modelo. Não inclui aplicação hospedada, credenciais, ambiente de execução, aplicação de demonstração, pentest, certificação de segurança ou garantia de compatibilidade sem adaptação ao projeto do comprador. Os testes-modelo podem permanecer `NOT RUN` até que o comprador forneça ambiente, contratos e dados de teste autorizados.
