@@ -19,12 +19,14 @@ jobs:
           python-version: "3.12"
       - name: Validate skill structure and templates
         run: python scripts/validate-skill-package.py
+      - name: Run offline package regression tests
+        run: python scripts/test-skill-package.py
       - name: Build Agensi distribution ZIP
         run: python scripts/package-agensi-skill.py
       - name: Upload Agensi ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-qa-architect-1.1.0
-          path: dist/playwright-qa-architect-1.1.0.zip
+          name: playwright-qa-architect-1.2.0
+          path: dist/playwright-qa-architect-1.2.0.zip
           if-no-files-found: error
           retention-days: 30
